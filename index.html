@@ -1,0 +1,12 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { LabPage } from "@/components/lab/LabPage";
+import { pageHead } from "@/lib/lab/head";
+export const Route = createFileRoute("/")({
+  head: () => pageHead("Phòng thí nghiệm", "Kéo thả dụng cụ, rót hóa chất và quan sát phản ứng trong Chemistry Lab 2D."),
+  validateSearch: (input: Record<string, unknown>): { experiment?: string } => typeof input['experiment'] === 'string' ? { experiment: input['experiment'] } : {},
+  component: Index,
+});
+function Index() {
+  const { experiment } = Route.useSearch();
+  return <LabPage experimentId={experiment ?? '01'} />;
+}
